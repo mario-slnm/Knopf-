@@ -22,12 +22,18 @@
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:grid;place-items:center;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 button{font-family:inherit;font-size:20px;font-weight:600;line-height:1;color:#fff;background:var(--btn);border:0;border-radius:999px;padding:22px 48px;min-height:64px;cursor:pointer;box-shadow:0 6px 0 var(--btn-dark),0 10px 24px rgba(0,0,0,.18);transition:transform .08s,box-shadow .08s;-webkit-tap-highlight-color:transparent}
-button:active{transform:translateY(5px);box-shadow:0 1px 0 var(--btn-dark),0 4px 10px rgba(0,0,0,.18)}
+button:active,button.down{transform:translateY(5px);box-shadow:0 1px 0 var(--btn-dark),0 4px 10px rgba(0,0,0,.18)}
 button:focus-visible{outline:3px solid var(--ink);outline-offset:6px}
 @media (prefers-reduced-motion:reduce){button{transition:none}}
 </style>
 </head>
-<body>
+<body ontouchstart="">
 <button id="knopf" type="button">Drück mich</button>
+<script>{
+const b=document.getElementById('knopf');
+const on=()=>b.classList.add('down'),off=()=>b.classList.remove('down');
+b.addEventListener('pointerdown',on);
+['pointerup','pointercancel','pointerleave'].forEach(e=>b.addEventListener(e,off));
+}</script>
 </body>
 </html>
