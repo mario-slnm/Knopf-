@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -19,7 +19,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f2f2f2);--btn:#d9480f;--btn-dark:#a83a0c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html,body{height:100%}
+html,body{height:100%;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:grid;place-items:center;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 button{font-family:inherit;font-size:20px;font-weight:600;line-height:1;color:#fff;background:var(--btn);border:0;border-radius:999px;padding:22px 48px;min-height:64px;cursor:pointer;box-shadow:0 6px 0 var(--btn-dark),0 10px 24px rgba(0,0,0,.18);transition:transform .08s,box-shadow .08s;-webkit-tap-highlight-color:transparent}
 button:active,button.down{transform:translateY(5px);box-shadow:0 1px 0 var(--btn-dark),0 4px 10px rgba(0,0,0,.18)}
@@ -33,6 +33,9 @@ main{display:grid;justify-items:center;gap:28px}
 <body ontouchstart="">
 <main><p id="text" aria-live="polite">Was geht?</p><button id="knopf" type="button">Drück mich</button></main>
 <script>{
+['gesturestart','gesturechange','gestureend'].forEach(e=>document.addEventListener(e,ev=>ev.preventDefault(),{passive:false}));
+document.addEventListener('touchmove',ev=>{if(ev.touches.length>1)ev.preventDefault()},{passive:false});
+let last=0;document.addEventListener('touchend',ev=>{const n=Date.now();if(n-last<350)ev.preventDefault();last=n},{passive:false});
 const b=document.getElementById('knopf');
 const on=()=>b.classList.add('down'),off=()=>b.classList.remove('down');
 b.addEventListener('pointerdown',on);
