@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Knopf">
+<meta name="theme-color" content="#121212">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAIAAACyr5FlAAAEqklEQVR4Xu3cMa7UWBCFYT8gBbEKcmJWwApYIytgBS8mZxUIYtQEV7Isd7ftcndVnbr3/+KZkVw677d5M5qXy+UyAbe84Sy4h3GAccCOcoBywI5ygHLAjnKAcsCOcoBywI5ygHLAjnKAcsCOcoBywI5ygHLAjnKAcsCOcoBywI5ygHLAjnKAcsCOcoBywO6d/W/pwa+vH62P8enHb+vfUt3LIP8LhhNr2DbCVnoex9MHcU+vQ+ltHGGDGGEo/YwjfRZLfbSk/DikNnGt9EoKj0N8Fh2EpOQ4Cs2i9ESKjaPoLIpOpNKvzztYxjRVeooa5ehjFiv636oFytHlMkokRLocvc6iSkJ0yzHIMpQTIjqOcZbRaD6v4jg0L+VN8KnlxiF4ozBqz641DrXrxJO6gNA4pO6SSOcOKuPQuYgCkWtIjEPkFlIUbpI/DoUraEq/TPI40p9fXO59MseR++RVJF4pbRyJz1xO1q3SxgF9OePI+lGoK+ViCeNIec4OxN8tYRyoInoc8fPvSfD1oseBQkLHETz8LkXeMHQcqCVuHJGT71vYJePGgXKCxhE29kHE3DNoHKgoYhwxMx9NwFUjxoGiGAfuch9HQP2G5X1b93GgLsaBpNeKd/fgemHKgaRyoDTKAcoBO8dyuH4rYeZ3Z8dxoDrGAb45YEc5QDlgRzlAOWBHOUA5YEc5QDlgRzlAOWBHOZBRjp9//nH4AH53phzIKAeqoxygHLDzLYfftxIa1wv7jgOlMQ7kfXO4dm9w3relHMgox7fXvxw+gN+dI8rhXb8xBVw1YhwoKmgcATMfSsw9g8aBinzHsfxWihn7CJaX9PsanSbncaA033KsEI/HRd7QfRyu3Ruc923dx0E8nigyG3xzYEtEOVb1C55/N1Z3836npJWDfVilXCyiHNMUMfOhBGQjrRze/31bZ1KyETqO67FnPXMt11eKyUboOG5iH9ty7xP0zdHcnHzu8yu7eZmwbOSXo2Ef1xRuElqOjT+2KNxCx71rRGZDpRz0Y0nn5yS6HNu/89C5S5aNCwRnI60cG8858j6klpE2DuU/v2UR/KlIeK1s/LF2JngpV9vPG/9CadLGsfsvXMbZh+Yypml6uVwurj8Tu75/eb/913z+8Hb3H1LU7g9AVjPyy3Hk/dLxr8jElyFRjma3H9PUT0J2Z7H7zo2R+c2xdKSfR26q78hTHLlGgPxvjqUj/aibkCOzEGlGozWOg++XptCH6sFZSC1DcRymfehP5Pgs1JYhOg7rPgRDYtpEI/KdsST3Wpkd/P5YSX/XnJiF5jJ0y9Gc28csbCjnBjETbEajW44HE+JdlAcHIfsqqfFaWXowIddOROUpa1iSDcasQDmemxAF+rNoVH5DekSVm24r9BSVylE9IYVm0ZQcR/P0DxE/5WZRfhwlJlJ0Fp2MQ/NdU3oTs8KvlZvS3zV9zKK3clwLG0pPg1jqrRz3PH0ovQ5ixHGsnNjKCGtYGaUcOKHSb0gRjHHgLsYBxgE7ygHKATvKAcoBO8oBygE7ygHKATvKAcoBO8oBygE7ygHKATvKAcoBO8oBygE7ygHKATvKAcoBO8oBygG7/0fX0PDfWcwGAAAAAElFTkSuQmCC">
+<title>Knopf</title>
+<style>
+/* VOICE: still, minimal
+   IDEA: a single physical push button
+   PICTURE: the button itself
+   COLOUR and TYPE: white / near-black, one warm accent; system sans
+   LAYOUT: one button, dead centre */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#121212);--ink:light-dark(#141414,#f2f2f2);--btn:#d9480f;--btn-dark:#a83a0c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;display:grid;place-items:center;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+button{font-family:inherit;font-size:20px;font-weight:600;line-height:1;color:#fff;background:var(--btn);border:0;border-radius:999px;padding:22px 48px;min-height:64px;cursor:pointer;box-shadow:0 6px 0 var(--btn-dark),0 10px 24px rgba(0,0,0,.18);transition:transform .08s,box-shadow .08s;-webkit-tap-highlight-color:transparent}
+button:active{transform:translateY(5px);box-shadow:0 1px 0 var(--btn-dark),0 4px 10px rgba(0,0,0,.18)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:6px}
+@media (prefers-reduced-motion:reduce){button{transition:none}}
+</style>
+</head>
+<body>
+<button id="knopf" type="button">Drück mich</button>
+</body>
+</html>
