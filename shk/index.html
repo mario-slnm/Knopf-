@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="SHK">
+<meta name="application-name" content="SHK">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f7fa">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#11151b">
+<meta name="format-detection" content="telephone=no">
+<meta name="app-version" content="1">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>SHK: Lernen und Rechnen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* IDEA: Werkzeugkoffer für die Baustelle und die Berufsschule. Blau wie Kaltwasser, Rot-Orange wie Vorlauf. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f7fa,#11151b);--card:light-dark(#fff,#1a2028);--card2:light-dark(#eef2f7,#222a34);--ink:light-dark(#15191f,#eceef1);--mute:light-dark(#5c6470,#9aa3ae);--line:light-dark(#dde2e9,#2e3640);
+--bl:light-dark(#0b5cad,#6fb1f5);--blS:light-dark(#e3eefa,#16283c);--hot:light-dark(#d4492a,#ff8a65);--hotS:light-dark(#fbe7e1,#3a2019);
+--ok:light-dark(#1d7a46,#5fd08e);--okS:light-dark(#e1f3e8,#16301f);--no:light-dark(#b3261e,#ff8a80);--noS:light-dark(#fbe4e2,#3a1a18);--wa:light-dark(#9a6700,#f2c14e);--waS:light-dark(#fff4d6,#33290f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+input,textarea,select{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default}
+img{-webkit-user-drag:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) calc(96px + env(safe-area-inset-bottom,0px)) env(safe-area-inset-left,0px)}
+header{position:relative;padding:14px max(5vw,18px) 6px;display:flex;align-items:center;gap:12px}
+header h1{font:700 clamp(30px,7vw,40px)/1.05 "Barlow Condensed",sans-serif;margin:0;flex:1}
+header h1 small{display:block;font:500 15px Barlow,sans-serif;color:var(--mute);margin-top:2px}
+.gear{width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+main{max-width:760px;margin:0 auto;padding:8px max(4vw,14px) 30px}
+section{display:none}section.on{display:block;animation:fade .18s ease}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+h2{font:700 26px/1.1 "Barlow Condensed",sans-serif;margin:22px 2px 10px}
+h3{font:700 19px/1.25 Barlow,sans-serif;margin:0 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:0 0 12px}
+.small{font-size:14px;color:var(--mute)}
+.btn{font:700 17px Barlow,sans-serif;padding:12px 20px;min-height:50px;border-radius:14px;border:0;background:var(--bl);color:#fff;cursor:pointer}
+.btn.alt{background:var(--card);color:var(--bl);border:2px solid var(--bl)}
+.btn.hot{background:var(--hot)}
+.btn:disabled{opacity:.45}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px 6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font:600 15px Barlow,sans-serif;padding:9px 15px;min-height:42px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+.chip.on{border-color:var(--bl);background:var(--blS);color:var(--bl)}
+/* Start */
+.hero{background:linear-gradient(135deg,var(--bl),light-dark(#0a4583,#2f6fb0));color:#fff;border:0}
+.hero h3{font-size:22px}.hero p{margin:4px 0 14px;opacity:.9}
+.hero .btn{background:#fff;color:#0b5cad}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.tile{all:unset;cursor:pointer;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;min-height:96px}
+.tile svg{width:26px;height:26px;color:var(--bl)}
+.tile b{font-size:17px}.tile span{font-size:13.5px;color:var(--mute);line-height:1.3}
+.bar{height:10px;background:var(--card2);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .3s}
+.prog{display:grid;gap:12px}
+.prog .ph{display:flex;justify-content:space-between;font-weight:600;font-size:15px;margin-bottom:4px}
+/* Quiz */
+.qmeta{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--mute);margin-bottom:8px;gap:8px}
+.tag{display:inline-block;font:700 12.5px Barlow,sans-serif;padding:3px 10px;border-radius:99px;background:var(--blS);color:var(--bl)}
+.tag.hei{background:var(--hotS);color:var(--hot)}.tag.kli{background:light-dark(#e0f4f4,#13302f);color:light-dark(#0f7470,#62d3cb)}.tag.gru{background:var(--waS);color:var(--wa)}
+.q{font:600 20px/1.35 Barlow,sans-serif;margin:4px 0 14px}
+.opts{display:grid;gap:10px}
+.opt{font:500 17px/1.35 Barlow,sans-serif;text-align:left;padding:13px 15px;min-height:52px;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:flex;gap:10px;align-items:flex-start}
+.opt em{font-style:normal;font-weight:700;color:var(--mute);flex:none;width:18px}
+.opt.r{border-color:var(--ok);background:var(--okS)}.opt.w{border-color:var(--no);background:var(--noS)}
+.opt:disabled{cursor:default;color:var(--ink)}
+.fb{margin-top:12px;padding:12px 14px;border-radius:14px;display:none}
+.fb.r{display:block;background:var(--okS)}.fb.w{display:block;background:var(--noS)}
+.score{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.score span{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-weight:600;font-size:14px}
+.big{font:700 54px/1 "Barlow Condensed",sans-serif;margin:6px 0}
+/* Rechner */
+.f{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;margin:10px 0}
+.f label{font-weight:600;grid-column:1/-1;font-size:15px}
+.f .in{display:flex;align-items:center;gap:8px;grid-column:1/-1}
+input,select{font:600 20px Barlow,sans-serif;padding:9px 13px;min-height:50px;border-radius:13px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);width:100%}
+select{font-size:17px}
+input:focus,select:focus,button:focus-visible{outline:3px solid color-mix(in srgb,var(--bl) 50%,transparent);outline-offset:1px}
+.u{font-weight:600;color:var(--mute);white-space:nowrap;min-width:44px}
+.res{background:var(--blS);border-radius:16px;padding:14px 16px;margin-top:12px}
+.res .v{font:700 32px/1.1 "Barlow Condensed",sans-serif;color:var(--bl)}
+.res .l{font-size:14px;color:var(--mute)}
+.res .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+table{border-collapse:collapse;width:100%;font-size:15.5px}
+td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n,th.n{text-align:right;white-space:nowrap}
+tr.best td{background:var(--okS);font-weight:700}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.d-g{background:var(--ok)}.d-y{background:var(--wa)}.d-r{background:var(--no)}
+.hint{font-size:14px;color:var(--mute);margin-top:10px}
+.formula{font:600 18px "Barlow",sans-serif;background:var(--card2);padding:8px 12px;border-radius:10px;display:inline-block;margin:4px 0}
+/* Wissen */
+details{background:var(--card);border:1px solid var(--line);border-radius:18px;margin:0 0 10px;overflow:hidden}
+summary{list-style:none;cursor:pointer;padding:15px 18px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;align-items:center}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(45deg);transition:transform .2s;margin-right:4px}
+details[open] summary::after{transform:rotate(-135deg)}
+details .body{padding:0 18px 16px}
+.fl{display:grid;gap:10px}
+.fl div{border-bottom:1px solid var(--line);padding-bottom:10px}.fl div:last-child{border:0}
+.fl b{display:block;font-size:14px;color:var(--mute);font-weight:600}
+.tw{overflow-x:auto}
+/* Menüleiste: schwebende Glas-Pille */
+nav.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;--px:22px;padding:0 calc(var(--px) + 5px) max(10px,calc(env(safe-area-inset-bottom,0px) - 6px));pointer-events:none}
+@media(min-width:700px){nav.tabbar{--px:max(calc(50% - 240px),22px)}}
+nav.tabbar::before{content:"";position:absolute;z-index:-1;left:var(--px);right:var(--px);top:-5px;bottom:max(5px,calc(env(safe-area-inset-bottom,0px) - 11px));border-radius:999px;background:light-dark(rgba(255,255,255,.55),rgba(30,36,44,.55));-webkit-backdrop-filter:blur(14px) saturate(190%);backdrop-filter:blur(14px) saturate(190%);border:1px solid light-dark(rgba(255,255,255,.8),rgba(255,255,255,.14));box-shadow:inset 0 1.5px 0 light-dark(rgba(255,255,255,.95),rgba(255,255,255,.25)),inset 0 -1px 0 light-dark(rgba(0,0,0,.05),rgba(0,0,0,.25)),0 8px 24px rgba(0,0,0,.16)}
+nav.tabbar button{all:unset;pointer-events:auto;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:46px;padding:2px 0;border-radius:999px;font:600 11px Barlow,sans-serif;color:light-dark(#3a3f47,#d5d8dd);transition:background .15s,color .15s}
+nav.tabbar button svg{width:22px;height:22px}
+nav.tabbar button[aria-selected=true]{color:var(--bl);font-weight:700;background:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.12));box-shadow:inset 0 1px 0 light-dark(#fff,rgba(255,255,255,.2)),0 2px 8px rgba(0,0,0,.1)}
+@media(min-width:700px){nav.tabbar button{min-height:50px;font-size:12.5px}nav.tabbar button svg{width:24px;height:24px}}
+/* Einstellungen */
+.sheet{position:fixed;inset:0;z-index:60;display:none}
+.sheet.on{display:block}
+.sheet .bg{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+.sheet .pn{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;background:var(--bg);border-radius:24px 24px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom,0px));max-height:85vh;overflow:auto;animation:up .22s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.grab{width:40px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 10px}
+.sr{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.seg{display:flex;background:var(--card2);border-radius:12px;padding:3px}
+.seg button{all:unset;cursor:pointer;padding:7px 12px;border-radius:9px;font-weight:600;font-size:15px}
+.seg button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.act{all:unset;cursor:pointer;display:flex;justify-content:space-between;width:100%;box-sizing:border-box;padding:14px 0;border-bottom:1px solid var(--line);font-weight:600;color:var(--bl)}
+.act.dz{color:var(--no)}
+</style></head><body>
+<header><h1 id="ttl">SHK<small id="sub">Lernen und Rechnen für Azubis</small></h1>
+<button type="button" class="gear" id="gear" aria-label="Einstellungen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></button>
+</header>
+<main>
+<!-- ================= START ================= -->
+<section id="t-start" class="on">
+<div class="card hero"><h3>Prüfungstraining</h3><p id="heroTxt">Fragen zu Sanitär, Heizung, Klima und Grundlagen mit Erklärung.</p><button class="btn" data-go="lernen">Jetzt üben</button></div>
+<div class="tiles">
+<button class="tile" data-go="lernen" data-mode="test"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg><b>Prüfung simulieren</b><span>20 Fragen gemischt, Note am Ende</span></button>
+<button class="tile" data-go="lernen" data-mode="fehler"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg><b>Fehler wiederholen</b><span id="tileErr">Was du falsch hattest</span></button>
+<button class="tile" data-go="rechner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7M9 11h.01M12 11h.01M15 11h.01M9 14.5h.01M12 14.5h.01M15 14.5h.01M9 18h.01M12 18h.01M15 18h.01"/></svg><b>Rechner</b><span>Rohrdimension, MAG, Gefälle und mehr</span></button>
+<button class="tile" data-go="wissen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><b>Formeln und Tabellen</b><span>Zum Nachschlagen</span></button>
+</div>
+<h2>Dein Stand</h2>
+<div class="card prog" id="progBox"></div>
+</section>
+
+<!-- ================= LERNEN ================= -->
+<section id="t-lernen">
+<div class="chips" id="lMode"><button class="chip on" data-m="ueben">Üben</button><button class="chip" data-m="test">Prüfung simulieren</button><button class="chip" data-m="fehler">Fehler wiederholen</button></div>
+<div class="chips" id="lCat"><button class="chip on" data-k="alle">Alle Bereiche</button><button class="chip" data-k="san">Sanitär</button><button class="chip" data-k="hei">Heizung und Gas</button><button class="chip" data-k="kli">Klima und Kälte</button><button class="chip" data-k="gru">Grundlagen</button></div>
+<div class="score" id="lScore"></div>
+<div id="quiz"></div>
+</section>
+
+<!-- ================= RECHNER ================= -->
+<section id="t-rechner">
+<div class="chips" id="rSel">
+<button class="chip on" data-r="hz">Rohr Heizung</button><button class="chip" data-r="tw">Rohr Trinkwasser</button><button class="chip" data-r="mag">Ausdehnungsgefäß</button><button class="chip" data-r="hl">Heizlast</button><button class="chip" data-r="gf">Gefälle</button><button class="chip" data-r="wm">Wärme und Speicher</button><button class="chip" data-r="la">Längenausdehnung</button>
+</div>
+
+<div class="card rc" id="r-hz"><h3>Rohrdimension Heizung</h3><p class="small">Aus Wärmeleistung und Spreizung den Volumenstrom, die Fließgeschwindigkeit und den Druckverlust je Meter berechnen.</p>
+<div class="f"><label for="hzQ">Wärmeleistung</label><div class="in"><input id="hzQ" inputmode="decimal" value="10000"><span class="u">W</span></div></div>
+<div class="f"><label for="hzT">Spreizung (Vorlauf minus Rücklauf)</label><div class="in"><input id="hzT" inputmode="decimal" value="20"><span class="u">K</span></div></div>
+<div class="f"><label for="hzR">Rohrart</label><div class="in"><select id="hzR"></select></div></div>
+<div class="res"><div class="g"><div><div class="l">Massenstrom</div><div class="v" id="hzM">–</div></div><div><div class="l">Volumenstrom</div><div class="v" id="hzV">–</div></div></div></div>
+<div class="tw" style="margin-top:12px"><table><thead><tr><th>Rohr</th><th class="n">v in m/s</th><th class="n">R in Pa/m</th></tr></thead><tbody id="hzTab"></tbody></table></div>
+<p class="hint">Grün markiert ist das kleinste Rohr mit höchstens 150 Pa/m und 1,0 m/s. Richtwerte: Anbindeleitungen bis 0,5 m/s, Verteilleitungen bis 1,0 m/s, Druckverlust 100 bis 200 Pa/m. Gerechnet mit Wasser bei 60 °C, ohne Einzelwiderstände.</p></div>
+
+<div class="card rc" id="r-tw" hidden><h3>Rohrdimension Trinkwasser</h3><p class="small">Aus dem Spitzendurchfluss die Fließgeschwindigkeit je Rohrgröße. Den Spitzendurchfluss ermittelst du nach DIN 1988-300 aus den Summendurchflüssen.</p>
+<div class="f"><label for="twV">Spitzendurchfluss</label><div class="in"><input id="twV" inputmode="decimal" value="0,5"><span class="u">l/s</span></div></div>
+<div class="f"><label for="twMax">Höchste Fließgeschwindigkeit</label><div class="in"><select id="twMax"><option value="2">2,0 m/s (Stockwerks- und Einzelzuleitung)</option><option value="1.5">1,5 m/s (vorsichtig)</option><option value="2.5">2,5 m/s</option></select></div></div>
+<div class="f"><label for="twR">Rohrart</label><div class="in"><select id="twR"></select></div></div>
+<div class="tw" style="margin-top:12px"><table><thead><tr><th>Rohr</th><th class="n">v in m/s</th><th class="n">R in hPa/m</th></tr></thead><tbody id="twTab"></tbody></table></div>
+<p class="hint">Grün markiert ist das kleinste Rohr unter der gewählten Geschwindigkeit. Für die endgültige Bemessung muss der gesamte Druckverlust bis zur ungünstigsten Entnahmestelle zum verfügbaren Druck passen. Gerechnet mit Wasser bei 10 °C.</p></div>
+
+<div class="card rc" id="r-mag" hidden><h3>Membran-Ausdehnungsgefäß</h3><p class="small">Nenngröße des MAG für eine geschlossene Heizungsanlage.</p>
+<div class="f"><label for="magVa">Anlagenvolumen</label><div class="in"><input id="magVa" inputmode="decimal" value="150"><span class="u">Liter</span></div></div>
+<div class="f"><label for="magT">Höchste Vorlauftemperatur</label><div class="in"><select id="magT"><option value="0.0121">50 °C (n = 1,21 %)</option><option value="0.0171">60 °C (n = 1,71 %)</option><option value="0.0227" selected>70 °C (n = 2,27 %)</option><option value="0.0290">80 °C (n = 2,90 %)</option><option value="0.0359">90 °C (n = 3,59 %)</option></select></div></div>
+<div class="f"><label for="magH">Statische Höhe (MAG bis höchster Punkt)</label><div class="in"><input id="magH" inputmode="decimal" value="8"><span class="u">m</span></div></div>
+<div class="f"><label for="magSV">Ansprechdruck Sicherheitsventil</label><div class="in"><input id="magSV" inputmode="decimal" value="3"><span class="u">bar</span></div></div>
+<div class="res"><div class="g"><div><div class="l">Mindestgröße</div><div class="v" id="magVn">–</div></div><div><div class="l">Gewählte Größe</div><div class="v" id="magSel">–</div></div><div><div class="l">Vordruck p₀</div><div class="v" id="magP0">–</div></div><div><div class="l">Fülldruck (kalt)</div><div class="v" id="magPa">–</div></div></div></div>
+<p class="hint" id="magWeg"></p>
+<p class="hint">Formel: Vn = (Ve + Vv) · (pe + 1) / (pe − p₀). Ve = Va · n, Wasservorlage Vv = 0,5 % von Va (mind. 3 l), p₀ = H/10 + 0,2 bar, pe = pSV − 0,5 bar. Herstellerangaben haben Vorrang.</p></div>
+
+<div class="card rc" id="r-hl" hidden><h3>Heizlast überschlägig</h3><p class="small">Schnelle Schätzung nach Fläche und Baustandard, zum Beispiel für ein Kundengespräch. Ersetzt keine Heizlastberechnung nach DIN EN 12831.</p>
+<div class="f"><label for="hlA">Beheizte Fläche</label><div class="in"><input id="hlA" inputmode="decimal" value="120"><span class="u">m²</span></div></div>
+<div class="f"><label for="hlS">Baustandard</label><div class="in"><select id="hlS"><option value="130">Altbau unsaniert (vor 1977), ca. 130 W/m²</option><option value="90">Altbau teilsaniert, ca. 90 W/m²</option><option value="70" selected>Bau 1995 bis 2015, ca. 70 W/m²</option><option value="45">Neubau nach GEG, ca. 45 W/m²</option><option value="15">Passivhaus, ca. 15 W/m²</option></select></div></div>
+<div class="res"><div class="g"><div><div class="l">Heizlast ca.</div><div class="v" id="hlQ">–</div></div><div><div class="l">Pro Raum mit 20 m²</div><div class="v" id="hlR">–</div></div></div></div>
+<p class="hint">Warmwasser kommt oben drauf, wenn der Erzeuger es mitbereitet.</p></div>
+
+<div class="card rc" id="r-gf" hidden><h3>Gefälle</h3>
+<div class="chips" id="gfMode"><button class="chip on" data-g="h">Höhenunterschied berechnen</button><button class="chip" data-g="p">Gefälle in % berechnen</button></div>
+<div class="f"><label for="gfL">Leitungslänge</label><div class="in"><input id="gfL" inputmode="decimal" value="5"><span class="u">m</span></div></div>
+<div class="f" id="gfPw"><label for="gfP">Gefälle</label><div class="in"><input id="gfP" inputmode="decimal" value="1"><span class="u">%</span></div></div>
+<div class="f" id="gfHw" hidden><label for="gfH">Höhenunterschied</label><div class="in"><input id="gfH" inputmode="decimal" value="5"><span class="u">cm</span></div></div>
+<div class="res"><div class="l" id="gfLbl">Höhenunterschied</div><div class="v" id="gfOut">–</div><div class="l" id="gfExtra"></div></div>
+<p class="hint">Merke: 1 % Gefälle = 1 cm pro Meter. Unbelüftete Einzelanschlussleitung mind. 1 %, Grundleitung im Gebäude mind. 0,5 %.</p></div>
+
+<div class="card rc" id="r-wm" hidden><h3>Wärmemenge und Aufheizzeit</h3><p class="small">Q = m · c · ΔT, zum Beispiel für einen Warmwasserspeicher.</p>
+<div class="f"><label for="wmV">Wassermenge</label><div class="in"><input id="wmV" inputmode="decimal" value="300"><span class="u">Liter</span></div></div>
+<div class="f"><label for="wmK">Temperatur vorher</label><div class="in"><input id="wmK" inputmode="decimal" value="10"><span class="u">°C</span></div></div>
+<div class="f"><label for="wmW">Temperatur nachher</label><div class="in"><input id="wmW" inputmode="decimal" value="60"><span class="u">°C</span></div></div>
+<div class="f"><label for="wmP">Heizleistung</label><div class="in"><input id="wmP" inputmode="decimal" value="12"><span class="u">kW</span></div></div>
+<div class="res"><div class="g"><div><div class="l">Wärmemenge</div><div class="v" id="wmQ">–</div></div><div><div class="l">Aufheizzeit</div><div class="v" id="wmT">–</div></div></div></div>
+<p class="hint" id="wmWeg"></p></div>
+
+<div class="card rc" id="r-la" hidden><h3>Längenausdehnung</h3><p class="small">Δl = α · l · ΔT</p>
+<div class="f"><label for="laM">Werkstoff</label><div class="in"><select id="laM"><option value="0.0168">Kupfer (0,0168 mm/(m·K))</option><option value="0.012">Stahl (0,012)</option><option value="0.0165">Edelstahl (0,0165)</option><option value="0.025">Mehrschichtverbund (ca. 0,025)</option><option value="0.15">PP-R (ca. 0,15)</option><option value="0.18">PE-X (ca. 0,18)</option></select></div></div>
+<div class="f"><label for="laL">Rohrlänge</label><div class="in"><input id="laL" inputmode="decimal" value="10"><span class="u">m</span></div></div>
+<div class="f"><label for="laT">Temperaturänderung</label><div class="in"><input id="laT" inputmode="decimal" value="50"><span class="u">K</span></div></div>
+<div class="res"><div class="l">Längenänderung</div><div class="v" id="laOut">–</div></div>
+<p class="hint">Kunststoffwerte sind Richtwerte, Herstellerangaben beachten.</p></div>
+</section>
+
+<!-- ================= WISSEN ================= -->
+<section id="t-wissen">
+<details open><summary>Formeln</summary><div class="body fl">
+<div><b>Wärmemenge</b><span class="formula">Q = m · c · ΔT</span><br><span class="small">c Wasser = 1,163 Wh/(kg·K) = 4,19 kJ/(kg·K)</span></div>
+<div><b>Massenstrom Heizung</b><span class="formula">ṁ = Q̇ / (c · ΔT)</span><br><span class="small">ṁ in kg/h, Q̇ in W, c = 1,163 Wh/(kg·K)</span></div>
+<div><b>Fließgeschwindigkeit</b><span class="formula">v = V̇ / A</span><br><span class="small">V̇ in m³/s, A in m² ergibt m/s</span></div>
+<div><b>Kreisfläche</b><span class="formula">A = π · d² / 4</span></div>
+<div><b>Längenausdehnung</b><span class="formula">Δl = α · l · ΔT</span></div>
+<div><b>Hydrostatischer Druck</b><span class="formula">p = ρ · g · h</span><br><span class="small">Faustregel: 10 m Wassersäule ≈ 1 bar</span></div>
+<div><b>Gefälle</b><span class="formula">h = l · I / 100</span><br><span class="small">I in %, 1 % = 1 cm/m</span></div>
+<div><b>Elektrische Leistung</b><span class="formula">P = U · I</span><br><span class="small">Drehstrom: P = √3 · U · I · cos φ</span></div>
+<div><b>Ohmsches Gesetz</b><span class="formula">U = R · I</span></div>
+<div><b>Leistungszahl Wärmepumpe</b><span class="formula">COP = Q̇ / P<sub>el</sub></span></div>
+<div><b>Ausdehnungsgefäß</b><span class="formula">Vn = (Ve + Vv) · (pe + 1) / (pe − p₀)</span></div>
+</div></details>
+<details><summary>Rohrmaße und Inhalt</summary><div class="body tw" id="wRohr"></div></details>
+<details><summary>Flüssigkeitskategorien (DIN EN 1717)</summary><div class="body"><table>
+<tr><td><b>1</b></td><td>Trinkwasser direkt aus der Leitung</td></tr>
+<tr><td><b>2</b></td><td>Keine Gesundheitsgefahr, aber Geschmack, Geruch, Farbe oder Temperatur verändert (z. B. erwärmtes Trinkwasser, Kaffee)</td></tr>
+<tr><td><b>3</b></td><td>Gesundheitsgefahr durch weniger giftige Stoffe (z. B. Heizungswasser ohne Zusätze)</td></tr>
+<tr><td><b>4</b></td><td>Gefahr durch giftige Stoffe (z. B. Heizungswasser mit Inhibitoren, Pflanzenschutzmittel)</td></tr>
+<tr><td><b>5</b></td><td>Gefahr durch Krankheitserreger (z. B. Abwasser, WC, Regenwasser)</td></tr></table>
+<p class="small">Sicherungen: EA bis Kat. 2, CA bis Kat. 3, BA bis Kat. 4, freier Auslauf AA/AB bis Kat. 5.</p></div></details>
+<details><summary>Trinkwasser-Hygiene</summary><div class="body"><table>
+<tr><td>Kaltwasser</td><td class="n">höchstens 25 °C</td></tr>
+<tr><td>Warmwasser am Speicheraustritt</td><td class="n">mind. 60 °C</td></tr>
+<tr><td>Zirkulationsrücklauf</td><td class="n">mind. 55 °C</td></tr>
+<tr><td>Legionellen-Wachstum</td><td class="n">25 bis 45 °C</td></tr>
+<tr><td>Wasserwechsel spätestens</td><td class="n">alle 72 h</td></tr>
+<tr><td>Ruhedruck an Entnahmestellen</td><td class="n">höchstens 5 bar</td></tr></table></div></details>
+<details><summary>Ausdehnung von Heizungswasser</summary><div class="body"><table><thead><tr><th>Temperatur</th><th class="n">Ausdehnung n (ab 10 °C)</th></tr></thead>
+<tr><td>40 °C</td><td class="n">0,75 %</td></tr><tr><td>50 °C</td><td class="n">1,21 %</td></tr><tr><td>60 °C</td><td class="n">1,71 %</td></tr><tr><td>70 °C</td><td class="n">2,27 %</td></tr><tr><td>80 °C</td><td class="n">2,90 %</td></tr><tr><td>90 °C</td><td class="n">3,59 %</td></tr></table></div></details>
+<details><summary>Dämmdicken nach GEG (λ = 0,035)</summary><div class="body"><table>
+<tr><td>Innendurchmesser bis 22 mm</td><td class="n">20 mm</td></tr>
+<tr><td>über 22 bis 35 mm</td><td class="n">30 mm</td></tr>
+<tr><td>über 35 bis 100 mm</td><td class="n">gleich Innendurchmesser</td></tr>
+<tr><td>über 100 mm</td><td class="n">100 mm</td></tr>
+<tr><td>In Wand- und Deckendurchbrüchen, Kreuzungen</td><td class="n">die Hälfte</td></tr></table></div></details>
+<details><summary>Abwasser</summary><div class="body"><table>
+<tr><td>Sperrwasserhöhe Geruchverschluss</td><td class="n">mind. 50 mm</td></tr>
+<tr><td>Einzelanschlussleitung unbelüftet</td><td class="n">mind. 1 %</td></tr>
+<tr><td>Grundleitung im Gebäude</td><td class="n">mind. 0,5 %</td></tr>
+<tr><td>Rückstauebene</td><td class="n">meist Straßenoberkante</td></tr></table></div></details>
+<details><summary>Gas (TRGI)</summary><div class="body"><table>
+<tr><td>Belastungsprüfung neue Leitung</td><td class="n">1 bar, mind. 10 min</td></tr>
+<tr><td>Dichtheitsprüfung</td><td class="n">150 mbar</td></tr>
+<tr><td>Erdgas</td><td class="n">leichter als Luft</td></tr>
+<tr><td>Flüssiggas</td><td class="n">schwerer als Luft</td></tr>
+<tr><td>Heizwert 1 m³ Erdgas H</td><td class="n">ca. 10 kWh</td></tr>
+<tr><td>Heizwert 1 l Heizöl EL</td><td class="n">ca. 10 kWh</td></tr></table></div></details>
+<details><summary>Kältemittel</summary><div class="body"><table><thead><tr><th>Kältemittel</th><th>Stoff</th><th class="n">GWP</th></tr></thead>
+<tr><td>R290</td><td>Propan (brennbar)</td><td class="n">3</td></tr>
+<tr><td>R744</td><td>CO₂</td><td class="n">1</td></tr>
+<tr><td>R32</td><td>Difluormethan</td><td class="n">675</td></tr>
+<tr><td>R410A</td><td>Gemisch R32/R125</td><td class="n">2.088</td></tr>
+<tr><td>R717</td><td>Ammoniak (giftig)</td><td class="n">0</td></tr></table></div></details>
+<p class="small" style="margin:14px 4px">Alle Angaben ohne Gewähr. Maßgeblich sind die aktuellen Normen, Regelwerke und Herstellerangaben.</p>
+</section>
+</main>
+
+<nav class="tabbar" role="tablist">
+<button role="tab" data-t="start" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5.5 9v11h4.5v-6h4v6h4.5V9"/></svg><span>Start</span></button>
+<button role="tab" data-t="lernen" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6"/></svg><span>Lernen</span></button>
+<button role="tab" data-t="rechner" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2.5" width="14" height="19" rx="2.5"/><path d="M8.5 6.5h7M9 11h.01M12 11h.01M15 11h.01M9 14.5h.01M12 14.5h.01M15 14.5h.01M9 18h.01M12 18h.01M15 18h.01"/></svg><span>Rechner</span></button>
+<button role="tab" data-t="wissen" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg><span>Wissen</span></button>
+</nav>
+
+<div class="sheet" id="sheet"><div class="bg" id="sheetBg"></div><div class="pn">
+<div class="grab"></div><h3>Einstellungen</h3>
+<div class="sr"><span>Aussehen</span><div class="seg" id="sThem"><button data-v="auto">Auto</button><button data-v="light">Hell</button><button data-v="dark">Dunkel</button></div></div>
+<button class="act" id="sShare">App mit Kollegen teilen<span>›</span></button>
+<a class="act" href="SHK.mobileconfig">iPhone-Profil laden (Vollbild-App)<span>›</span></a>
+<button class="act dz" id="sReset">Lernstand löschen<span>›</span></button>
+<p class="small" id="sMsg" style="margin:12px 2px 0"></p>
+<p class="small" style="margin:6px 2px 0">Version <span id="sVer"></span></p>
+</div></div>
+
+<script src="fragen.js?v=1"></script>
+<script>
+(function(){
+'use strict';
+var VERSION='1';
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var LS={get:function(k,d){try{var v=localStorage.getItem('shk_'+k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem('shk_'+k,JSON.stringify(v))}catch(e){}}};
+function num(id){var v=parseFloat(String($(id).value).replace(/\s/g,'').replace(',','.'));return isFinite(v)?v:NaN}
+function fmt(x,d){if(!isFinite(x))return'–';return x.toLocaleString('de-DE',{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
+var KAT={san:'Sanitär',hei:'Heizung und Gas',kli:'Klima und Kälte',gru:'Grundlagen'};
+var F=(window.FRAGEN||[]).map(function(f,i){f.id=f.k+i;return f});
+
+/* ---------- Tabs ---------- */
+var SUBS={start:'Lernen und Rechnen für Azubis',lernen:'Prüfungsfragen mit Erklärung',rechner:'Schnell gerechnet auf der Baustelle',wissen:'Formeln und Tabellen'};
+function tab(t){$$('section').forEach(function(s){s.classList.toggle('on',s.id==='t-'+t)});
+ $$('nav.tabbar button').forEach(function(b){b.setAttribute('aria-selected',b.dataset.t===t?'true':'false')});
+ $('#sub').textContent=SUBS[t];window.scrollTo(0,0);if(t==='start')renderStart();LS.set('tab',t)}
+$$('nav.tabbar button').forEach(function(b){b.onclick=function(){tab(b.dataset.t)}});
+$$('[data-go]').forEach(function(b){b.onclick=function(){if(b.dataset.mode)setMode(b.dataset.mode);tab(b.dataset.go)}});
+
+/* ---------- Lernstand ---------- */
+var st=LS.get('stats',{}); // id -> {r,w,last}
+function save(){LS.set('stats',st)}
+function wrongIds(){return F.filter(function(f){return st[f.id]&&st[f.id].last===0}).map(function(f){return f.id})}
+function renderStart(){
+ var h='';['san','hei','kli','gru'].forEach(function(k){var all=F.filter(function(f){return f.k===k});var ok=all.filter(function(f){return st[f.id]&&st[f.id].last===1}).length;var p=all.length?Math.round(ok/all.length*100):0;
+  h+='<div><div class="ph"><span>'+KAT[k]+'</span><span>'+ok+' von '+all.length+'</span></div><div class="bar"><i style="width:'+p+'%"></i></div></div>'});
+ var seen=Object.keys(st).length;
+ h+='<p class="small" style="margin:0">Ein Balken füllt sich, wenn du eine Frage zuletzt richtig beantwortet hast. Bisher bearbeitet: '+seen+' von '+F.length+' Fragen.</p>';
+ $('#progBox').innerHTML=h;var w=wrongIds().length;$('#tileErr').textContent=w?w+' Frage'+(w===1?'':'n')+' offen':'Gerade keine Fehler offen'}
+
+/* ---------- Quiz ---------- */
+var mode='ueben',kat='alle',queue=[],cur=null,sess={r:0,w:0,n:0},test=null;
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function pool(){var p=F.filter(function(f){return kat==='alle'||f.k===kat});if(mode==='fehler'){var w=wrongIds();p=p.filter(function(f){return w.indexOf(f.id)>=0})}return p}
+function setMode(m){mode=m;$$('#lMode .chip').forEach(function(c){c.classList.toggle('on',c.dataset.m===m)});start()}
+$$('#lMode .chip').forEach(function(c){c.onclick=function(){setMode(c.dataset.m)}});
+$$('#lCat .chip').forEach(function(c){c.onclick=function(){kat=c.dataset.k;$$('#lCat .chip').forEach(function(x){x.classList.toggle('on',x===c)});start()}});
+function order(p){ // Üben: zuerst Neues und Falsches, dann den Rest
+ return shuffle(p).sort(function(a,b){function sc(f){var s=st[f.id];return !s?0:(s.last===0?0:1+s.r)}return sc(a)-sc(b)})}
+function start(){sess={r:0,w:0,n:0};var p=pool();
+ if(mode==='test'){queue=shuffle(p).slice(0,20);test={total:queue.length,r:0}}else{queue=order(p);test=null}
+ next()}
+function score(){var s='';if(mode==='test'&&test)s='<span>Frage '+Math.min(sess.n+1,test.total)+' von '+test.total+'</span>';else s='<span>'+pool().length+' Fragen</span>';
+ s+='<span style="color:var(--ok)">✓ '+sess.r+'</span><span style="color:var(--no)">✗ '+sess.w+'</span>';$('#lScore').innerHTML=s}
+function next(){cur=queue.shift();score();var Q=$('#quiz');
+ if(!cur){if(mode==='test'&&test&&test.total){var p=Math.round(sess.r/test.total*100);var note=p>=92?'1 (sehr gut)':p>=81?'2 (gut)':p>=67?'3 (befriedigend)':p>=50?'4 (ausreichend)':p>=30?'5 (mangelhaft)':'6 (ungenügend)';
+   Q.innerHTML='<div class="card"><h3>Prüfung fertig</h3><div class="big">'+p+' %</div><p>'+sess.r+' von '+test.total+' richtig. Note nach IHK-Schlüssel: <b>'+note+'</b></p><div class="row"><button class="btn" id="again">Neue Prüfung</button>'+(sess.w?'<button class="btn alt" id="toErr">Fehler wiederholen</button>':'')+'</div></div>'}
+  else if(mode==='fehler'){Q.innerHTML='<div class="card"><h3>Keine offenen Fehler</h3><p>Stark! Alles, was du falsch hattest, ist jetzt richtig beantwortet.</p><button class="btn" id="toUeb">Weiter üben</button></div>'}
+  else{Q.innerHTML='<div class="card"><h3>Runde geschafft</h3><p>'+sess.r+' richtig, '+sess.w+' falsch.</p><button class="btn" id="again">Noch eine Runde</button></div>'}
+  var a=$('#again');if(a)a.onclick=start;var e=$('#toErr');if(e)e.onclick=function(){setMode('fehler')};var u=$('#toUeb');if(u)u.onclick=function(){setMode('ueben')};return}
+ var opts=shuffle(cur.a.map(function(t,i){return{t:t,ok:i===0}}));
+ var h='<div class="card"><div class="qmeta"><span class="tag '+cur.k+'">'+KAT[cur.k]+'</span></div><p class="q">'+cur.q+'</p><div class="opts">';
+ opts.forEach(function(o,i){h+='<button class="opt" data-ok="'+(o.ok?1:0)+'"><em>'+'ABCD'[i]+'</em><span>'+o.t+'</span></button>'});
+ h+='</div><div class="fb" id="fb"></div><div class="row" style="margin-top:12px;display:none" id="nx"><button class="btn" id="nxb">Weiter</button></div></div>';
+ Q.innerHTML=h;
+ $$('#quiz .opt').forEach(function(b){b.onclick=function(){answer(b)}})}
+function answer(b){var ok=b.dataset.ok==='1';$$('#quiz .opt').forEach(function(x){x.disabled=true;if(x.dataset.ok==='1')x.classList.add('r')});if(!ok)b.classList.add('w');
+ var s=st[cur.id]||{r:0,w:0};if(ok)s.r++;else s.w++;s.last=ok?1:0;st[cur.id]=s;save();
+ sess.n++;if(ok)sess.r++;else{sess.w++;if(mode==='ueben')queue.splice(Math.min(4,queue.length),0,cur)}
+ var fb=$('#fb');fb.className='fb '+(ok?'r':'w');fb.innerHTML='<b>'+(ok?'Richtig!':'Leider falsch.')+'</b> '+cur.e;
+ $('#nx').style.display='flex';$('#nxb').onclick=next;score();
+ try{if(navigator.vibrate)navigator.vibrate(ok?15:[30,40,30])}catch(e){}}
+
+/* ---------- Rohrdaten ---------- */
+var ROHRE={
+ cu:{n:'Kupfer',k:0.0015,l:[['12 × 1',10],['15 × 1',13],['18 × 1',16],['22 × 1',20],['28 × 1,5',25],['35 × 1,5',32],['42 × 1,5',39],['54 × 2',50],['64 × 2',60],['76,1 × 2',72.1]]},
+ msv:{n:'Mehrschichtverbund',k:0.007,l:[['16 × 2',12],['20 × 2',16],['26 × 3',20],['32 × 3',26],['40 × 3,5',33],['50 × 4',42],['63 × 4,5',54]]},
+ st:{n:'Stahl Gewinderohr (mittelschwer)',k:0.045,l:[['DN 10 (3/8")',12.5],['DN 15 (1/2")',16],['DN 20 (3/4")',21.6],['DN 25 (1")',27.2],['DN 32 (1 1/4")',35.9],['DN 40 (1 1/2")',41.8],['DN 50 (2")',53]]},
+ es:{n:'Edelstahl (Press)',k:0.0015,l:[['15 × 1',13],['18 × 1',16],['22 × 1,2',19.6],['28 × 1,2',25.6],['35 × 1,5',32],['42 × 1,5',39],['54 × 1,5',51]]}
+};
+['#hzR','#twR'].forEach(function(id){var s=$(id);Object.keys(ROHRE).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=ROHRE[k].n;s.appendChild(o)})});
+function flow(Vm3s,diMm,kMm,nu,rho){var d=diMm/1000,A=Math.PI*d*d/4,v=Vm3s/A,Re=v*d/nu,f;
+ if(Re<2300)f=64/Math.max(Re,1);else{var t=Math.log10(kMm/1000/(3.7*d)+5.74/Math.pow(Re,0.9));f=0.25/(t*t)}
+ return{v:v,R:f/d*rho*v*v/2}}
+function dotV(v,g,y){return '<span class="dot '+(v<=g?'d-g':v<=y?'d-y':'d-r')+'"></span>'}
+
+/* Heizung */
+function calcHz(){var Q=num('#hzQ'),dT=num('#hzT'),r=ROHRE[$('#hzR').value];var m=Q/(1.163*dT),V=m/983.2;// m³/h
+ $('#hzM').textContent=isFinite(m)&&m>0?fmt(m)+' kg/h':'–';$('#hzV').textContent=isFinite(m)&&m>0?fmt(m/0.9832)+' l/h':'–';
+ if(!(m>0)){$('#hzTab').innerHTML='';return}
+ var best=-1,rows=r.l.map(function(p,i){var x=flow(V/3600,p[1],r.k,0.475e-6,983.2);if(best<0&&x.R<=150&&x.v<=1.0)best=i;return{p:p,x:x}});
+ $('#hzTab').innerHTML=rows.map(function(o,i){return '<tr'+(i===best?' class="best"':'')+'><td>'+o.p[0]+'</td><td class="n">'+dotV(o.x.v,0.5,1.0)+fmt(o.x.v,2)+'</td><td class="n">'+fmt(o.x.R)+'</td></tr>'}).join('')}
+['#hzQ','#hzT','#hzR'].forEach(function(id){$(id).addEventListener('input',calcHz)});
+/* Trinkwasser */
+function calcTw(){var V=num('#twV')/1000,mx=parseFloat($('#twMax').value),r=ROHRE[$('#twR').value];if(!(V>0)){$('#twTab').innerHTML='';return}
+ var best=-1,rows=r.l.map(function(p,i){var x=flow(V,p[1],r.k,1.31e-6,999.7);if(best<0&&x.v<=mx)best=i;return{p:p,x:x}});
+ $('#twTab').innerHTML=rows.map(function(o,i){return '<tr'+(i===best?' class="best"':'')+'><td>'+o.p[0]+'</td><td class="n">'+dotV(o.x.v,mx,mx*1.25)+fmt(o.x.v,2)+'</td><td class="n">'+fmt(o.x.R/100,1)+'</td></tr>'}).join('')}
+['#twV','#twMax','#twR'].forEach(function(id){$(id).addEventListener('input',calcTw)});
+/* MAG */
+var MAGS=[8,12,18,25,35,50,80,100,140,200,250,300,400,500,600,800,1000];
+function calcMag(){var Va=num('#magVa'),n=parseFloat($('#magT').value),H=num('#magH'),sv=num('#magSV');
+ var Ve=Va*n,Vv=Math.max(Va*0.005,3),p0=H/10+0.2,pe=sv<=5?sv-0.5:sv*0.9,Vn=(Ve+Vv)*(pe+1)/(pe-p0);
+ var bad=!(Va>0&&H>=0&&sv>0)||pe<=p0;
+ if(bad){['#magVn','#magSel','#magP0','#magPa'].forEach(function(i){$(i).textContent='–'});$('#magWeg').textContent=pe<=p0&&Va>0?'Der Vordruck ist höher als der Enddruck. Statische Höhe oder Sicherheitsventil prüfen.':'';return}
+ var sel=MAGS.filter(function(x){return x>=Vn})[0];
+ $('#magVn').textContent=fmt(Vn,1)+' l';$('#magSel').textContent=sel?sel+' l':'größer 1000 l';$('#magP0').textContent=fmt(p0,1)+' bar';$('#magPa').textContent=fmt(p0+0.3,1)+' bar';
+ $('#magWeg').textContent='Rechenweg: Ve = '+fmt(Va,0)+' l · '+fmt(n*100,2)+' % = '+fmt(Ve,1)+' l, Vv = '+fmt(Vv,1)+' l, pe = '+fmt(pe,1)+' bar, Vn = ('+fmt(Ve,1)+' + '+fmt(Vv,1)+') · ('+fmt(pe,1)+' + 1) / ('+fmt(pe,1)+' − '+fmt(p0,1)+') = '+fmt(Vn,1)+' l'}
+['#magVa','#magT','#magH','#magSV'].forEach(function(id){$(id).addEventListener('input',calcMag)});
+/* Heizlast */
+function calcHl(){var A=num('#hlA'),w=parseFloat($('#hlS').value);$('#hlQ').textContent=A>0?fmt(A*w/1000,1)+' kW':'–';$('#hlR').textContent=fmt(20*w)+' W'}
+['#hlA','#hlS'].forEach(function(id){$(id).addEventListener('input',calcHl)});
+/* Gefälle */
+var gm='h';$$('#gfMode .chip').forEach(function(c){c.onclick=function(){gm=c.dataset.g;$$('#gfMode .chip').forEach(function(x){x.classList.toggle('on',x===c)});$('#gfPw').hidden=gm!=='h';$('#gfHw').hidden=gm!=='p';calcGf()}});
+function calcGf(){var L=num('#gfL');if(gm==='h'){var p=num('#gfP'),h=L*p;$('#gfLbl').textContent='Höhenunterschied';$('#gfOut').textContent=L>0&&p>=0?fmt(h,1)+' cm':'–';$('#gfExtra').textContent=L>0&&p>=0?'= '+fmt(h*10,0)+' mm auf '+fmt(L,1)+' m':''}
+ else{var hc=num('#gfH'),pp=hc/L;$('#gfLbl').textContent='Gefälle';$('#gfOut').textContent=L>0&&hc>=0?fmt(pp,2)+' %':'–';$('#gfExtra').textContent=L>0&&hc>=0?(pp>=1?'Reicht für eine unbelüftete Einzelanschlussleitung (mind. 1 %).':pp>=0.5?'Reicht für eine Grundleitung (mind. 0,5 %), aber nicht für eine unbelüftete Einzelanschlussleitung.':'Zu flach für Abwasserleitungen.'):''}}
+['#gfL','#gfP','#gfH'].forEach(function(id){$(id).addEventListener('input',calcGf)});
+/* Wärme */
+function calcWm(){var V=num('#wmV'),k=num('#wmK'),w=num('#wmW'),P=num('#wmP'),dT=w-k,Q=V*1.163*dT/1000;
+ $('#wmQ').textContent=V>0&&dT>0?fmt(Q,1)+' kWh':'–';var t=Q/P*60;$('#wmT').textContent=V>0&&dT>0&&P>0?(t>=60?Math.floor(t/60)+' h '+Math.round(t%60)+' min':fmt(t)+' min'):'–';
+ $('#wmWeg').textContent=V>0&&dT>0?'Q = '+fmt(V)+' kg · 1,163 Wh/(kg·K) · '+fmt(dT)+' K = '+fmt(Q*1000)+' Wh = '+fmt(Q,1)+' kWh. Ohne Verluste gerechnet.':''}
+['#wmV','#wmK','#wmW','#wmP'].forEach(function(id){$(id).addEventListener('input',calcWm)});
+/* Längenausdehnung */
+function calcLa(){var a=parseFloat($('#laM').value),L=num('#laL'),T=num('#laT'),d=a*L*T;$('#laOut').textContent=L>0&&isFinite(T)?fmt(d,1)+' mm':'–'}
+['#laM','#laL','#laT'].forEach(function(id){$(id).addEventListener('input',calcLa)});
+/* Rechner-Auswahl */
+function rsel(r){$$('#rSel .chip').forEach(function(c){c.classList.toggle('on',c.dataset.r===r)});$$('.rc').forEach(function(c){c.hidden=c.id!=='r-'+r});LS.set('rech',r)}
+$$('#rSel .chip').forEach(function(c){c.onclick=function(){rsel(c.dataset.r);c.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'})}});
+
+/* Wissen: Rohrtabelle */
+(function(){var h='';Object.keys(ROHRE).forEach(function(k){var r=ROHRE[k];h+='<h3 style="margin-top:8px">'+r.n+'</h3><table><thead><tr><th>Rohr</th><th class="n">Innen-Ø</th><th class="n">Inhalt</th></tr></thead>'+r.l.map(function(p){var V=Math.PI*Math.pow(p[1]/100,2)/4*10;return '<tr><td>'+p[0]+'</td><td class="n">'+fmt(p[1],1)+' mm</td><td class="n">'+fmt(V,3)+' l/m</td></tr>'}).join('')+'</table>'});$('#wRohr').innerHTML=h})();
+
+/* ---------- Einstellungen ---------- */
+function theme(v){if(v==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',v);$$('#sThem button').forEach(function(b){b.classList.toggle('on',b.dataset.v===v)});LS.set('theme',v)}
+$$('#sThem button').forEach(function(b){b.onclick=function(){theme(b.dataset.v)}});
+function sheet(on){$('#sheet').classList.toggle('on',on);$('#sMsg').textContent=''}
+$('#gear').onclick=function(){sheet(true)};$('#sheetBg').onclick=function(){sheet(false)};
+var URL_APP='https://mario-slnm.github.io/Knopf-/shk/';
+$('#sShare').onclick=function(){var d={title:'SHK-App',text:'Prüfungsfragen, Rechner und Formeln für SHK-Azubis',url:URL_APP};
+ if(navigator.share)navigator.share(d).catch(function(){});else if(navigator.clipboard){navigator.clipboard.writeText(URL_APP).then(function(){$('#sMsg').textContent='Link kopiert.'})}else $('#sMsg').textContent=URL_APP};
+var armed=false;$('#sReset').onclick=function(){if(!armed){armed=true;$('#sMsg').textContent='Nochmal tippen, um den Lernstand wirklich zu löschen.';setTimeout(function(){armed=false},4000);return}
+ st={};save();armed=false;$('#sMsg').textContent='Lernstand gelöscht.';renderStart();start()};
+$('#sVer').textContent=VERSION;
+
+/* ---------- Start ---------- */
+theme(LS.get('theme','auto'));
+calcHz();calcTw();calcMag();calcHl();calcGf();calcWm();calcLa();
+rsel(LS.get('rech','hz'));
+start();renderStart();
+var lt=LS.get('tab','start');if(SUBS[lt])tab(lt);
+document.addEventListener('contextmenu',function(e){var t=e.target;if(!(t&&t.closest&&t.closest('input,textarea,select')))e.preventDefault()});
+})();
+</script>
+<script>/* Update-Check: holt neue Versionen am Cache vorbei, Lernstand (localStorage) bleibt */
+(function(){var V='1',busy=false;
+function check(){if(busy||!window.fetch)return;busy=true;
+fetch(location.pathname,{cache:'reload'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=false;var m=t.match(/name="app-version" content="([^"]+)"/);
+ if(!m||m[1]===V)return;var k='shk_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}).catch(function(){busy=false})}
+addEventListener('load',function(){setTimeout(check,800)});
+document.addEventListener('visibilitychange',function(){if(document.visibilityState==='visible')check()});
+})();</script>
+</body></html>
