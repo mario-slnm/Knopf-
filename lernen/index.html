@@ -9,7 +9,7 @@
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfaf7">
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14171b">
 <meta name="format-detection" content="telephone=no">
-<meta name="app-version" content="24">
+<meta name="app-version" content="25">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -1643,7 +1643,7 @@ function canScroll(el,dy){for(;el&&el!==document.body&&el!==H;el=el.parentElemen
 document.addEventListener('touchmove',e=>{if(!H.classList.contains('pfix')&&!H.classList.contains('homefix'))return;if(e.touches.length>1)return;if(!canScroll(e.target))e.preventDefault()},{passive:false});
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(check);setTimeout(check,50);check()})();</script>
 <script>/* Update-Check: holt neue Versionen am Cache vorbei, Lernstand (localStorage) bleibt */
-(function(){var V='24',busy=false;
+(function(){var V='25',busy=false;
 function check(){if(busy||!window.fetch)return;busy=true;var u=location.pathname;
 fetch(u,{cache:'reload'}).then(function(r){return r.ok?r.text():''}).then(function(t){busy=false;var m=t.match(/name="app-version" content="([^"]+)"/);
  if(!m||m[1]===V)return;var k='lernen_upd_'+m[1];try{if(sessionStorage.getItem(k))return;sessionStorage.setItem(k,'1')}catch(e){}location.reload()}).catch(function(){busy=false})}
@@ -1660,5 +1660,22 @@ document.addEventListener('contextmenu',function(e){var t=e.target;if(!(t&&t.clo
 })();</script>
 <script>/* Untertitel in der Kopfzeile beim Scrollen ausblenden */
 (function(){function f(){document.body.classList.toggle('hdr-mini',(window.scrollY||0)>20)}addEventListener('scroll',f,{passive:true});f()})();</script>
-<script>(function(){var b=document.getElementById('sgcal');if(!b)return;b.onclick=function(){var d=(document.getElementById('sdate').value||(typeof TESTDAY!=='undefined'?TESTDAY:''));if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return;var a=d.replace(/-/g,''),t=new Date(d+'T12:00:00');t.setDate(t.getDate()+1);var e=t.getFullYear()+String(t.getMonth()+1).padStart(2,'0')+String(t.getDate()).padStart(2,'0');var f=(typeof SUB!=='undefined'&&SUB==='wiso')?'WiSo':'AOrg';var u='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Test '+f)+'&dates='+a+'/'+e+'&details='+encodeURIComponent('Eingetragen aus der Lern-App: https://mario-slnm.github.io/Knopf-/lernen/');var l=document.createElement('a');l.href=u;l.target='_blank';l.rel='noopener';document.body.appendChild(l);l.click();l.remove()}})();</script>
+<script>(function(){
+var CID='';/* Google OAuth Client-ID */
+var b=document.getElementById('sgcal'),sd=document.getElementById('sdate'),msg=document.getElementById('smsg');if(!b||!sd)return;
+var LSg=function(k){try{return localStorage.getItem(k)}catch(e){return null}},LSs=function(k,v){try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}};
+function day(d){return d}function next(d){var t=new Date(d+'T12:00:00');t.setDate(t.getDate()+1);return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')}
+function fach(){return(typeof SUB!=='undefined'&&SUB==='wiso')?'WiSo':'AOrg'}
+function say(t){if(msg)msg.textContent=t}
+function label(){b.firstChild.nodeValue=CID?(LSg('gcal_on')?'Google Kalender verbunden ✓':'Mit Google Kalender verbinden'):'Testtag in Google Kalender eintragen'}
+function linkOpen(){var d=sd.value;if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return;var u='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Test '+fach())+'&dates='+d.replace(/-/g,'')+'/'+next(d).replace(/-/g,'')+'&details='+encodeURIComponent('Eingetragen aus der Lern-App');var l=document.createElement('a');l.href=u;l.target='_blank';l.rel='noopener';document.body.appendChild(l);l.click();l.remove()}
+var tc=null,tok=null,tokExp=0,pend=null;
+function gis(cb){if(window.google&&google.accounts&&google.accounts.oauth2)return cb();var s=document.createElement('script');s.src='https://accounts.google.com/gsi/client';s.onload=cb;s.onerror=function(){say('Google konnte nicht geladen werden.')};document.head.appendChild(s)}
+function withToken(cb){if(tok&&Date.now()<tokExp)return cb(tok);gis(function(){if(!tc)tc=google.accounts.oauth2.initTokenClient({client_id:CID,scope:'https://www.googleapis.com/auth/calendar.events',callback:function(r){if(r.error){say('Google-Anmeldung abgebrochen.');return}tok=r.access_token;tokExp=Date.now()+(r.expires_in-60)*1000;LSs('gcal_on','1');label();var f=pend;pend=null;f&&f(tok)}});pend=cb;tc.requestAccessToken({prompt:LSg('gcal_on')?'':'consent'})})}
+function api(t,m,path,body){return fetch('https://www.googleapis.com/calendar/v3/calendars/primary/events'+path,{method:m,headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined})}
+function sync(){var d=sd.value;if(!CID||!LSg('gcal_on')||!/^\d{4}-\d{2}-\d{2}$/.test(d))return;withToken(function(t){var ev={summary:'Test '+fach(),description:'Automatisch aus der Lern-App',start:{date:d},end:{date:next(d)}},id=LSg('gcal_evid');var p=id?api(t,'PATCH','/'+encodeURIComponent(id),ev).then(function(r){return r.status===404||r.status===410?api(t,'POST','',ev):r}):api(t,'POST','',ev);p.then(function(r){if(r.status===401){tok=null;return}if(!r.ok)throw 0;return r.json()}).then(function(j){if(j&&j.id){LSs('gcal_evid',j.id);say('Im Google Kalender eingetragen: Test am '+d.split('-').reverse().join('.')+'.')}}).catch(function(){say('Eintrag in Google Kalender hat nicht geklappt.')})})}
+b.onclick=function(){if(!CID)return linkOpen();sync.call();if(!LSg('gcal_on'))withToken(function(){sync()})};
+sd.addEventListener('change',function(){setTimeout(sync,50)});
+label();
+})();</script>
 </body></html>
