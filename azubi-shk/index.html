@@ -739,7 +739,7 @@ var STEPS={
 function guide(){guideT=null;guideP={};if(level!=='anf'||!cur)return;var st=STEPS[cur],k=0;while(k<st.length&&st[k].ok())k++;
  var box=$('#hGuide');if(k>=st.length){box.innerHTML='<div class="gh"><b>Fertig, alle Schritte geschafft!</b><span>'+st.length+'/'+st.length+'</span></div><div class="bar"><i style="width:100%"></i></div><p>Drück jetzt <b>Prüfen</b> und schalte die <b>Simulation</b> ein. Danach kannst du dich frei austoben: Bauteile verschieben, Fehler einbauen und schauen, was die Prüfung sagt.</p>';return}
  var s=st[k];guideT=s.part||null;if(s.ports)s.ports().forEach(function(n){if(n.indexOf('undefined')<0)guideP[n]=1});
- lastK=k;box.innerHTML='<div class="gh"><b>Schritt '+(k+1)+' von '+st.length+'</b><span>'+Math.round(k/st.length*100)+' %</span></div><div class="bar"><i style="width:'+Math.round(k/st.length*100)+'%"></i></div><p>'+s.t+'</p><p class="why">'+s.why+'</p>'}$('#hBack').onclick=close;
+ box.innerHTML='<div class="gh"><b>Schritt '+(k+1)+' von '+st.length+'</b><span>'+Math.round(k/st.length*100)+' %</span></div><div class="bar"><i style="width:'+Math.round(k/st.length*100)+'%"></i></div><p>'+s.t+'</p><p class="why">'+s.why+'</p>'}$('#hBack').onclick=close;
 var nb=document.querySelector('nav.tabbar button[data-t=haus]');nb.addEventListener('click',function(){if(nb.dataset.was==='1'&&!$('#hStudio').hidden)close();nb.dataset.was='1'});
 $$('nav.tabbar button').forEach(function(b){if(b!==nb)b.addEventListener('click',function(){nb.dataset.was=''})});
 states();
@@ -994,7 +994,7 @@ var STEPS={
 };
 function guide(){guideP={};if(level!=='anf'||!cur)return;var st=STEPS[cur],k=0;while(k<st.length&&st[k].ok())k++;var box=$('#eGuide');
  if(k>=st.length){box.innerHTML='<div class="gh"><b>Fertig, alle Schritte geschafft!</b><span>'+st.length+'/'+st.length+'</span></div><div class="bar"><i style="width:100%"></i></div><p>Drück jetzt <b>Prüfen</b>. Danach kannst du dich frei austoben: Adern vertauschen und schauen, was passiert.</p>';return}
- var s=st[k];if(s.p)s.p.forEach(function(n){guideP[n]=1});var chg=k!==lastK;if(chg&&s.c&&tool!==s.c&&!sel){tool=s.c;$$('#eTools .tool').forEach(function(x){x.classList.toggle('on',x.dataset.c===tool)})}
+ var s=st[k];if(s.p)s.p.forEach(function(n){guideP[n]=1});var chg=k!==lastK;lastK=k;if(chg&&s.c&&tool!==s.c&&!sel){tool=s.c;$$('#eTools .tool').forEach(function(x){x.classList.toggle('on',x.dataset.c===tool)})}
  box.innerHTML='<div class="gh"><b>Schritt '+(k+1)+' von '+st.length+'</b><span>'+Math.round(k/st.length*100)+' %</span></div><div class="bar"><i style="width:'+Math.round(k/st.length*100)+'%"></i></div><p>'+s.t+'</p><p class="why">'+s.why+'</p>'}
 
 /* ================= Öffnen / Schließen ================= */
